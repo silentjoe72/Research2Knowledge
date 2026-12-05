@@ -80,6 +80,38 @@ Use this table to record the publications identified during your search.
 
 Add rows as necessary.
 
+### Source Quality and Evidence Appraisal
+
+Before using a publication as evidence, assess its quality, credibility, and relevance to your research.
+
+Consider the following questions:
+
+- **Author credibility:** Are the authors qualified or experienced in the research area?
+- **Publication credibility:** Is the source published in a reputable academic journal or recognised institution?
+- **Research methodology:** Are the methods appropriate for the research question?
+- **Sample and data quality:** Is the sample or dataset suitable for supporting the findings?
+- **Potential bias:** Are there possible conflicts of interest, limitations, or sources of bias?
+- **Evidence quality:** Are the conclusions supported by the data presented?
+- **Research relevance:** How closely does the publication relate to your research objectives?
+
+#### Source Appraisal Record
+
+| Appraisal criterion | Assessment and observations |
+|---|---|
+| Author and publication credibility | |
+| Research methodology | |
+| Sample and data quality | |
+| Potential bias | |
+| Strength of supporting evidence | |
+| Relevance to my research | |
+| Overall assessment | |
+
+**Researcher's decision:**
+
+Explain whether the publication is suitable for inclusion and how much weight its findings should receive in your literature review.
+
+Do not assume that every published study provides equally strong evidence. Evaluate each source in the context of its research design, limitations, and relevance.
+
 ---
 
 ## 4. Critical Literature Analysis
