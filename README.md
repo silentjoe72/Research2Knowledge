@@ -20,15 +20,40 @@ To create accessible resources, practical frameworks, and collaborative tools th
 - Responsible AI-assisted research workflows.
 - Community-driven learning and contributions.
 
+## Explore Our Resources
+
+Research2Knowledge is currently developing practical resources for students, researchers, writers, and professionals.
+
+### Research Guides
+
+- [How to Conduct Effective Research](research-guides/how-to-conduct-effective-research.md)  
+  A practical guide to research planning, literature searching, evidence evaluation, analysis, and responsible research.
+
+### Research Templates
+
+- [Research Planning Template](resources/research-planning-template.md)  
+  A structured template for defining research problems, objectives, questions, methodology, and findings.
+
+- [Literature Review and Evidence Analysis Template](resources/literature-review-template.md)  
+  A practical framework for identifying relevant literature, comparing research findings, evaluating evidence, and identifying research gaps.
+
 ## Project Status
 
-This project is in its early development stage. We are starting with foundational resources and documentation, with the goal of growing into a useful, community-driven open-source initiative.
+Research2Knowledge is in its early development stage.
 
-## Contributions
+We are starting with foundational resources and documentation, with the goal of growing into a useful, community-driven open-source initiative.
 
-Ideas, constructive feedback, improvements, and contributions are welcome.
+The project will continue to evolve through practical resources, constructive feedback, and meaningful contributions.
 
-Whether you're a researcher, writer, student, developer, or simply someone passionate about knowledge, there's room to contribute.
+## How to Contribute
+
+Ideas, constructive feedback, documentation improvements, and other relevant contributions are welcome.
+
+Whether you're a researcher, writer, student, developer, or someone passionate about knowledge, there are opportunities to contribute.
+
+Please read our [Contribution Guidelines](CONTRIBUTING.md) before submitting a contribution.
+
+You can also explore our [Project Roadmap](ROADMAP.md) to understand our planned development direction.
 
 ## Why This Matters
 
@@ -38,7 +63,7 @@ The value of knowledge is not just in discovering it, but in making it understan
 
 ## Licence
 
-Written documentation, research guides, templates, and educational materials in this repository are licensed under the [Creative Commons Attribution 4.0 International Licence](https://creativecommons.org/licenses/by/4.0/), unless otherwise stated.
+Written documentation, research guides, templates, and educational materials in this repository are licensed under the [Creative Commons Attribution 4.0 International Licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), unless otherwise stated.
 
 See [LICENSE-CONTENT.md](LICENSE-CONTENT.md) for details.
 
