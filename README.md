@@ -32,7 +32,7 @@ Research2Knowledge is currently developing practical resources for students, res
 ### Research Templates
 
 - [Research Planning Template](resources/research-planning-template.md)  
-  A structured template for defining research problems, objectives, questions, methodology, and findings.
+  A comprehensive framework for defining research problems, developing objectives and questions, planning methodology, documenting findings, evaluating evidence, and managing research activities.
 
 - [Literature Review and Evidence Analysis Template](resources/literature-review-template.md)  
   A practical framework for identifying relevant literature, comparing research findings, evaluating evidence, and identifying research gaps.
