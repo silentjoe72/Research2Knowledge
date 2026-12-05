@@ -35,3 +35,11 @@ Whether you're a researcher, writer, student, developer, or simply someone passi
 The value of knowledge is not just in discovering it, but in making it understandable, accessible, and useful to others.
 
 **Let's make knowledge more accessible, one contribution at a time.**
+
+## Licence
+
+Written documentation, research guides, templates, and educational materials in this repository are licensed under the [Creative Commons Attribution 4.0 International Licence](https://creativecommons.org/licenses/by/4.0/), unless otherwise stated.
+
+See [LICENSE-CONTENT.md](LICENSE-CONTENT.md) for details.
+
+Third-party materials remain subject to their respective licences.
