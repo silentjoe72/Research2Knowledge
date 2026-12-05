@@ -37,6 +37,11 @@ Research2Knowledge is currently developing practical resources for students, res
 - [Literature Review and Evidence Analysis Template](resources/literature-review-template.md)  
   A practical framework for identifying relevant literature, comparing research findings, evaluating evidence, and identifying research gaps.
 
+### Writing Frameworks
+
+- [Academic Writing Framework](resources/writing-frameworks/academic-writing-framework.md)  
+  A practical guide to structuring academic papers, developing strong arguments, using evidence, referencing sources, and maintaining academic integrity.
+
 ## Project Status
 
 Research2Knowledge is in its early development stage.
