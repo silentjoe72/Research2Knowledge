@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Turn broad research topics into focused research questions, objectives and literature search keywords.">
+  <title>Research Question Generator | Research2Knowledge</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">
+      <span class="brand-mark">R2K</span>
+      <span>Research2Knowledge</span>
+    </a>
+    <span class="header-label">Research Toolkit</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">YOUR RESEARCH STARTS HERE</p>
+      <h1>Research Question Generator</h1>
+      <p class="intro-text">
+        Turn a broad research idea into a clearer research problem,
+        focused questions, objectives and useful search keywords.
+      </p>
+    </section>
+
+    <section class="workspace">
+      <form id="research-form" class="input-panel">
+        <h2>Tell us about your research</h2>
+
+        <label for="topic">Research topic or idea</label>
+        <textarea
+          id="topic"
+          rows="3"
+          placeholder="Example: Effect of food packaging on the shelf life of roasted cashew nuts"
+          required
+        ></textarea>
+
+        <label for="discipline">Field of study</label>
+        <input
+          id="discipline"
+          type="text"
+          placeholder="Example: Food Science, Education, Public Health"
+        >
+
+        <label for="context">Study population or context</label>
+        <input
+          id="context"
+          type="text"
+          placeholder="Example: Small-scale food processors in Abuja"
+        >
+
+        <label for="approach">Preferred research approach</label>
+        <select id="approach">
+          <option value="quantitative">Quantitative</option>
+          <option value="qualitative">Qualitative</option>
+          <option value="mixed">Mixed methods</option>
+          <option value="undecided">Not yet decided</option>
+        </select>
+
+        <button type="submit" id="generate-btn">
+          Generate research outline
+        </button>
+
+        <p class="helper">
+          Tip: Be as specific as possible. You can refine the results later.
+        </p>
+      </form>
+
+      <section class="results-panel" aria-live="polite">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h2>Research outline</h2>
+          </div>
+          <button id="copy-btn" class="secondary-btn" type="button" disabled>
+            Copy results
+          </button>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon">✦</div>
+          <h3>Your research outline will appear here</h3>
+          <p>Enter your topic and select Generate research outline to begin.</p>
+        </div>
+
+        <div id="results" class="results-content" hidden>
+          <article class="result-section">
+            <h3>1. Refined research topic</h3>
+            <p id="result-topic"></p>
+          </article>
+
+          <article class="result-section">
+            <h3>2. Suggested research problem</h3>
+            <p id="result-problem"></p>
+          </article>
+
+          <article class="result-section">
+            <h3>3. Research questions</h3>
+            <ol id="result-questions"></ol>
+          </article>
+
+          <article class="result-section">
+            <h3>4. Research objectives</h3>
+            <ol id="result-objectives"></ol>
+          </article>
+
+          <article class="result-section" id="hypothesis-section">
+            <h3>5. Possible hypotheses</h3>
+            <div id="result-hypotheses"></div>
+          </article>
+
+          <article class="result-section">
+            <h3>6. Suggested literature search keywords</h3>
+            <div id="result-keywords" class="keyword-list"></div>
+          </article>
+
+          <p class="disclaimer">
+            These are preliminary suggestions, not validated research
+            conclusions. Review them against relevant literature,
+            disciplinary standards and your research context.
+          </p>
+        </div>
+      </section>
+    </section>
+
+    <section class="about">
+      <h2>Built to support better research</h2>
+      <p>
+        Research2Knowledge helps learners and researchers organise ideas,
+        develop questions and approach research more confidently.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Research2Knowledge. Built for accessible research and learning.</p>
+  </footer>
+</body>
+</html>

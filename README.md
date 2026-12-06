@@ -24,6 +24,10 @@ To create accessible resources, practical frameworks, and collaborative tools th
 
 Research2Knowledge is currently developing practical resources for students, researchers, writers, and professionals.
 
+### Research Tools
+
+- **[Research Question Generator](tools/research-question-generator/index.html):** A browser-based tool that helps users develop preliminary research problems, questions, objectives, hypotheses and literature search keywords from a research topic.
+
 ### Research Guides
 
 - [How to Conduct Effective Research](research-guides/how-to-conduct-effective-research.md)  
