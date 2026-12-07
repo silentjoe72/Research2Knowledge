@@ -36,7 +36,7 @@ This roadmap outlines completed milestones, current priorities, and future devel
 
 ### Version 1.1: Context-Aware Research Refinement
 
-**Status: Development and local testing completed; deployment pending**
+**Status: Completed, published, and verified**
 
 Version 1.1 addresses limitations identified through early community feedback, particularly the need for more specific research questions and meaningful recognition of research variables.
 
@@ -80,9 +80,9 @@ Version 1.1 addresses limitations identified through early community feedback, p
 
 - [x] Updated project README.
 - [x] Updated project roadmap.
-- [ ] Publish Version 1.1 to GitHub.
-- [ ] Verify the updated GitHub Pages deployment.
-- [ ] Close the associated community feedback issue after verification.
+- [x] Published Version 1.1 to GitHub.
+- [x] Verified the updated GitHub Pages deployment.
+- [x] Closed the associated community feedback issue.
 - [ ] Collect post-release feedback.
 
 ## 3. Phase Three: Research Tool Expansion
