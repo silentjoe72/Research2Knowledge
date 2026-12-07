@@ -1,9 +1,19 @@
-
 const form = document.getElementById("research-form");
 const topicInput = document.getElementById("topic");
 const disciplineInput = document.getElementById("discipline");
 const contextInput = document.getElementById("context");
 const approachInput = document.getElementById("approach");
+
+const focusInput = document.getElementById("research-focus");
+const designInput = document.getElementById("study-design");
+const independentInput = document.getElementById("independent-variable");
+const dependentInput = document.getElementById("dependent-variable");
+const participantsInput = document.getElementById("participants");
+const phenomenonInput = document.getElementById("phenomenon");
+
+const quantitativeFields = document.getElementById("quantitative-fields");
+const qualitativeFields = document.getElementById("qualitative-fields");
+const undecidedFields = document.getElementById("undecided-fields");
 
 const emptyState = document.getElementById("empty-state");
 const results = document.getElementById("results");
@@ -16,6 +26,21 @@ function cleanText(value) {
   return value.trim().replace(/\s+/g, " ");
 }
 
+function updateFollowUpFields() {
+  const approach = approachInput.value;
+
+  quantitativeFields.hidden =
+    approach !== "quantitative" && approach !== "mixed";
+
+  qualitativeFields.hidden =
+    approach !== "qualitative" && approach !== "mixed";
+
+  undecidedFields.hidden = approach !== "undecided";
+}
+
+approachInput.addEventListener("change", updateFollowUpFields);
+updateFollowUpFields();
+
 function addListItems(elementId, items) {
   const list = document.getElementById(elementId);
   list.replaceChildren();
@@ -27,113 +52,213 @@ function addListItems(elementId, items) {
   });
 }
 
-function createKeywords(topic, discipline) {
-  const stopWords = new Set([
-    "the", "and", "for", "with", "from", "into", "that",
-    "this", "are", "was", "were", "how", "what", "why",
-    "effect", "effects", "impact", "influence", "study",
-    "research", "assessment", "analysis", "evaluation",
-    "of", "on", "in", "to", "a", "an", "by", "is"
-  ]);
-
-  const words = topic
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, " ")
-    .split(/\s+/)
-    .filter(word => word.length > 2 && !stopWords.has(word));
-
-  const uniqueWords = [...new Set(words)].slice(0, 8);
-
-  const keywords = [
-    ...uniqueWords,
-    topic.toLowerCase(),
-    discipline ? discipline.toLowerCase() : null,
-    "related literature",
-    "research methodology"
-  ].filter(Boolean);
-
-  return [...new Set(keywords)].slice(0, 10);
+function createKeywords(data) {
+  const phrases = [data.independent, data.dependent, data.phenomenon,
+    data.participants, data.focus, data.topic, data.discipline, data.context];
+  return [...new Set(phrases.filter(Boolean).map(p => p.toLowerCase()))];
 }
 
-function generateOutline(topic, discipline, context, approach) {
-  const studyContext = context || "the selected study setting";
+function sentenceCase(value) {
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+function withContext(value, context) {
+  if (!context || value.toLowerCase().includes(context.toLowerCase())) return value;
+  return `${value} (${context})`;
+}
+
+function generateOutline(data) {
+  const {
+    topic,
+    discipline,
+    context,
+    approach,
+    focus,
+    design,
+    independent,
+    dependent,
+    participants,
+    phenomenon
+  } = data;
+
+  const subject = focus || topic;
+  const setting = context ? ` (${context})` : "";
   const field = discipline || "the relevant academic field";
 
-  const refinedTopic = context
-    ? `${topic}: A study in ${context}`
-    : topic;
+  const factor = independent || "the selected study factors";
+  const outcome = dependent || "the selected study outcome";
+  const people = participants || "the selected participants";
+  const experience = phenomenon || subject;
+
+  let refinedTopic = focus || topic;
 
   let problem =
-    `This study will investigate ${topic.toLowerCase()}. ` +
-    `The research will examine the issue within ${studyContext}, ` +
-    `drawing on relevant literature in ${field}. ` +
-    `The specific problem, evidence gap and justification should ` +
-    `be established through a review of existing research and ` +
-    `relevant preliminary evidence.`;
+    `Proposed research focus: ${sentenceCase(subject)}${setting}. ` +
+    `Relevant literature in ${field} should be reviewed to establish ` +
+    `what is already known, identify an evidence-supported research ` +
+    `problem and justify the proposed investigation.`;
 
   let questions = [];
   let objectives = [];
   let hypotheses = [];
 
-  if (approach === "quantitative") {
+  const quantitative =
+    approach === "quantitative" || approach === "mixed";
+
+  const qualitative =
+    approach === "qualitative" || approach === "mixed";
+
+  if (quantitative) {
+    if (design === "comparison") {
+      if (independent && dependent) {
+        refinedTopic = `Comparison of ${outcome} between groups defined by ${factor}`;
+      }
+
+      questions.push(
+        `What differences in ${outcome} are observed between groups defined by ${factor}${setting}?`,
+        `What patterns in ${outcome} can be observed within the groups defined by ${factor}?`
+      );
+
+      objectives.push(
+        `To compare ${outcome} between groups defined by ${factor}${setting}.`,
+        `To identify patterns in ${outcome} within the groups defined by ${factor}.`
+      );
+
+      if (independent && dependent) {
+        hypotheses = [
+          `H0: There is no difference in ${outcome} between groups defined by ${factor}.`,
+          `H1: There is a difference in ${outcome} between groups defined by ${factor}.`
+        ];
+      }
+
+    } else if (design === "relationship") {
+      if (independent && dependent) {
+        refinedTopic = `Relationship between ${factor} and ${outcome}`;
+      }
+
+      questions.push(
+        `What relationship exists between ${factor} and ${outcome}${setting}?`,
+        `What are the strength and direction of the relationship between ${factor} and ${outcome}?`
+      );
+
+      objectives.push(
+        `To examine the relationship between ${factor} and ${outcome}${setting}.`,
+        `To determine the strength and direction of the relationship between ${factor} and ${outcome}.`
+      );
+
+      if (independent && dependent) {
+        hypotheses = [
+          `H0: There is no association between ${factor} and ${outcome}.`,
+          `H1: There is an association between ${factor} and ${outcome}.`
+        ];
+      }
+
+    } else if (design === "experimental") {
+      if (independent && dependent) {
+        refinedTopic = `Effect of ${factor} on ${outcome}`;
+      }
+
+      questions.push(
+        `What effect does ${factor} have on ${outcome}${setting}?`,
+        `How does ${outcome} vary under the selected experimental conditions?`
+      );
+
+      objectives.push(
+        `To investigate the effect of ${factor} on ${outcome}${setting}.`,
+        `To determine how ${outcome} varies under the selected experimental conditions.`
+      );
+
+      if (independent && dependent) {
+        hypotheses = [
+          `H0: ${factor} has no effect on ${outcome}.`,
+          `H1: ${factor} has an effect on ${outcome}.`
+        ];
+      }
+
+      problem +=
+        " A causal interpretation requires an appropriate experimental design and adequate control of confounding factors.";
+
+    } else if (design === "descriptive") {
+      const characteristic = dependent || subject;
+
+      questions.push(
+        `How can ${characteristic} be measured and described${setting}?`,
+        `What patterns or distributions can be observed in ${characteristic}?`
+      );
+
+      objectives.push(
+        `To measure and describe ${characteristic}${setting}.`,
+        `To identify patterns or distributions in ${characteristic}.`
+      );
+
+    } else {
+      questions.push(
+        `What measurable characteristics are relevant to ${subject}${setting}?`,
+        `Which variables and measurements could support a focused investigation of ${subject}?`
+      );
+
+      objectives.push(
+        `To identify measurable characteristics relevant to ${subject}${setting}.`,
+        `To establish suitable variables and measurements for the proposed investigation.`
+      );
+    }
+
+    if (independent || dependent) {
+      problem +=
+        ` The quantitative component should define ${factor} and ${outcome}, ` +
+        `where applicable, and establish suitable measurement procedures.`;
+    }
+  }
+
+  if (qualitative) {
+    if (approach === "qualitative" && participants && phenomenon) {
+      refinedTopic = `Experiences and perspectives of ${people} concerning ${experience}`;
+    }
+
+    questions.push(
+      `How do ${people} describe their experiences or perspectives concerning ${experience}${setting}?`,
+      `What factors shape the perspectives of ${people} concerning ${experience}?`
+    );
+
+    objectives.push(
+      `To explore the experiences and perspectives of ${people} concerning ${experience}${setting}.`,
+      `To identify factors shaping the perspectives of ${people} concerning ${experience}.`
+    );
+
+    problem +=
+      ` The qualitative component will explore the perspectives of ${people} concerning ${experience}.`;
+  }
+
+  if (approach === "mixed") {
+    refinedTopic = focus || topic;
+
+    questions.push(
+      `How can quantitative findings and qualitative insights be integrated to improve understanding of ${subject}?`
+    );
+
+    objectives.push(
+      `To integrate quantitative findings and qualitative insights concerning ${subject}.`
+    );
+
+    problem +=
+      " The study should justify the use of mixed methods and explain how both forms of evidence will be integrated.";
+  }
+
+  if (approach === "undecided") {
     questions = [
-      `What measurable characteristics of ${topic.toLowerCase()} can be identified?`,
-      `What relationship or differences, if any, exist among the relevant study variables?`,
-      `To what extent do the selected variables relate to the study outcome?`
+      `What is already known about ${subject}${setting}?`,
+      `Which aspects of ${subject} require further investigation?`,
+      `Which research approach would best address the questions identified through the literature review?`
     ];
 
     objectives = [
-      `To identify and measure the relevant variables associated with ${topic.toLowerCase()}.`,
-      "To examine relationships or differences among the selected study variables.",
-      "To analyse the extent to which the selected variables relate to the study outcome."
-    ];
-
-    hypotheses = [
-      "H₀: There is no statistically significant relationship between the specified independent and dependent variables.",
-      "H₁: There is a statistically significant relationship between the specified independent and dependent variables."
-    ];
-  } else if (approach === "qualitative") {
-    questions = [
-      `How do participants describe their experiences of ${topic.toLowerCase()}?`,
-      `What factors shape participants' experiences or perspectives in ${studyContext}?`,
-      `What challenges and opportunities do participants identify?`
-    ];
-
-    objectives = [
-      `To explore participants' experiences and perspectives concerning ${topic.toLowerCase()}.`,
-      `To identify factors that shape these experiences in ${studyContext}.`,
-      "To examine the challenges and opportunities described by participants."
-    ];
-  } else if (approach === "mixed") {
-    questions = [
-      `What measurable patterns or relationships are associated with ${topic.toLowerCase()}?`,
-      `How do participants explain their experiences of this issue?`,
-      "How can quantitative findings and qualitative insights be combined to provide a fuller understanding?"
-    ];
-
-    objectives = [
-      `To measure relevant patterns or relationships associated with ${topic.toLowerCase()}.`,
-      "To explore participants' experiences and explanations of the issue.",
-      "To integrate numerical findings and qualitative insights."
-    ];
-
-    hypotheses = [
-      "H₀: There is no statistically significant relationship between the specified independent and dependent variables.",
-      "H₁: There is a statistically significant relationship between the specified independent and dependent variables."
-    ];
-  } else {
-    questions = [
-      `What is already known about ${topic.toLowerCase()}?`,
-      `What key issues, factors or perspectives are discussed in existing literature?`,
-      "What research gaps or unanswered questions emerge from the available evidence?"
-    ];
-
-    objectives = [
-      `To review existing literature on ${topic.toLowerCase()}.`,
-      "To identify key issues, factors and perspectives discussed in existing research.",
-      "To identify potential research gaps that could guide a focused study."
+      `To review existing literature concerning ${subject}${setting}.`,
+      `To identify evidence-supported areas requiring further investigation.`,
+      `To establish a suitable research approach based on the available evidence.`
     ];
   }
+
+  refinedTopic = sentenceCase(withContext(refinedTopic, context));
 
   return {
     refinedTopic,
@@ -141,13 +266,15 @@ function generateOutline(topic, discipline, context, approach) {
     questions,
     objectives,
     hypotheses,
-    keywords: createKeywords(topic, discipline)
+    approach,
+    keywords: createKeywords(data)
   };
 }
 
-function buildPlainText(data, approach) {
+function buildPlainText(data) {
   const sections = [
     "RESEARCH2KNOWLEDGE - RESEARCH OUTLINE",
+    "Research Question Generator v1.1",
     "",
     "1. REFINED RESEARCH TOPIC",
     data.refinedTopic,
@@ -165,8 +292,9 @@ function buildPlainText(data, approach) {
   if (data.hypotheses.length) {
     sections.push(
       "",
-      "5. POSSIBLE HYPOTHESES - DRAFT",
-      ...data.hypotheses
+      data.approach === "mixed" ? "5. POSSIBLE QUANTITATIVE HYPOTHESES - DRAFT" : "5. POSSIBLE HYPOTHESES - DRAFT",
+      ...data.hypotheses,
+      "Review these hypotheses against your research design and statistical analysis plan."
     );
   }
 
@@ -175,7 +303,7 @@ function buildPlainText(data, approach) {
     "SUGGESTED LITERATURE SEARCH KEYWORDS",
     data.keywords.join("; "),
     "",
-    "Note: These are preliminary suggestions. Review and refine them against relevant literature and disciplinary standards."
+    "Note: These are template-based preliminary suggestions, not validated research conclusions. Review and refine them against relevant literature and disciplinary standards."
   );
 
   return sections.join("\n");
@@ -184,13 +312,38 @@ function buildPlainText(data, approach) {
 form.addEventListener("submit", event => {
   event.preventDefault();
 
-  const topic = cleanText(topicInput.value);
-  const discipline = cleanText(disciplineInput.value);
-  const context = cleanText(contextInput.value);
   const approach = approachInput.value;
 
-  if (!topic) {
+  const quantitative =
+    approach === "quantitative" || approach === "mixed";
+
+  const qualitative =
+    approach === "qualitative" || approach === "mixed";
+
+  const input = {
+    topic: cleanText(topicInput.value),
+    discipline: cleanText(disciplineInput.value),
+    context: cleanText(contextInput.value),
+    approach,
+    focus: cleanText(focusInput.value),
+    design: quantitative ? designInput.value : "undecided",
+    independent: quantitative && designInput.value !== "descriptive" ? cleanText(independentInput.value) : "",
+    dependent: quantitative ? cleanText(dependentInput.value) : "",
+    participants: qualitative ? cleanText(participantsInput.value) : "",
+    phenomenon: qualitative ? cleanText(phenomenonInput.value) : ""
+  };
+
+  if (!input.topic) {
+    alert("Please enter a research topic.");
     topicInput.focus();
+    return;
+  }
+
+  if (["comparison", "relationship", "experimental"].includes(input.design) &&
+      input.independent && input.dependent &&
+      input.independent.toLowerCase() === input.dependent.toLowerCase()) {
+    alert("Please enter distinct research factors and measured outcomes.");
+    dependentInput.focus();
     return;
   }
 
@@ -198,16 +351,22 @@ form.addEventListener("submit", event => {
   generateButton.textContent = "Generating...";
 
   try {
-    const data = generateOutline(topic, discipline, context, approach);
+    const data = generateOutline(input);
 
-    document.getElementById("result-topic").textContent = data.refinedTopic;
-    document.getElementById("result-problem").textContent = data.problem;
+    document.getElementById("result-topic").textContent =
+      data.refinedTopic;
+
+    document.getElementById("result-problem").textContent =
+      data.problem;
 
     addListItems("result-questions", data.questions);
     addListItems("result-objectives", data.objectives);
 
-    const hypothesisSection = document.getElementById("hypothesis-section");
-    const hypothesisContainer = document.getElementById("result-hypotheses");
+    const hypothesisSection =
+      document.getElementById("hypothesis-section");
+
+    const hypothesisContainer =
+      document.getElementById("result-hypotheses");
 
     hypothesisContainer.replaceChildren();
 
@@ -219,16 +378,21 @@ form.addEventListener("submit", event => {
       });
 
       const note = document.createElement("p");
-      note.textContent =
-        "These are generic draft hypotheses. Define your actual variables and ensure the hypotheses match your research design before using them.";
-      hypothesisContainer.appendChild(note);
 
+      note.textContent =
+        (data.approach === "mixed" ? "These draft hypotheses apply only to the quantitative component. " : "These are draft hypotheses based on your inputs. ") +
+        "Confirm that they match your research design and statistical analysis plan.";
+
+      hypothesisContainer.appendChild(note);
       hypothesisSection.hidden = false;
+
     } else {
       hypothesisSection.hidden = true;
     }
 
-    const keywordContainer = document.getElementById("result-keywords");
+    const keywordContainer =
+      document.getElementById("result-keywords");
+
     keywordContainer.replaceChildren();
 
     data.keywords.forEach(keyword => {
@@ -238,17 +402,22 @@ form.addEventListener("submit", event => {
       keywordContainer.appendChild(tag);
     });
 
-    latestOutput = buildPlainText(data, approach);
+    latestOutput = buildPlainText(data);
 
     emptyState.hidden = true;
     results.hidden = false;
     copyButton.disabled = false;
     copyButton.textContent = "Copy results";
 
-    results.scrollIntoView({ behavior: "smooth", block: "start" });
+    results.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
   } catch (error) {
     alert("Something went wrong while generating your outline. Please try again.");
     console.error(error);
+
   } finally {
     generateButton.disabled = false;
     generateButton.textContent = "Generate research outline";
@@ -261,6 +430,7 @@ copyButton.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(latestOutput);
     copyButton.textContent = "Copied!";
+
   } catch (error) {
     copyButton.textContent = "Copy unavailable";
     console.error("Clipboard access failed:", error);

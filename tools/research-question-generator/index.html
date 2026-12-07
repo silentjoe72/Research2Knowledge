@@ -4,18 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Turn broad research topics into focused research questions, objectives and literature search keywords.">
+  <meta name="description" content="Develop focused research questions, objectives and hypotheses using your research topic, variables and study context.">
   <title>Research Question Generator | Research2Knowledge</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#">
+    <a class="brand" href="https://github.com/silentjoe72/Research2Knowledge">
       <span class="brand-mark">R2K</span>
       <span>Research2Knowledge</span>
     </a>
-    <span class="header-label">Research Toolkit</span>
+    <span class="header-label">Research Toolkit | v1.1</span>
   </header>
 
   <main class="container">
@@ -25,6 +25,7 @@
       <p class="intro-text">
         Turn a broad research idea into a clearer research problem,
         focused questions, objectives and useful search keywords.
+        Refine your ideas using your specific research context.
       </p>
     </section>
 
@@ -36,7 +37,7 @@
         <textarea
           id="topic"
           rows="3"
-          placeholder="Example: Effect of food packaging on the shelf life of roasted cashew nuts"
+          placeholder="Example: Nutritional quality of oats"
           required
         ></textarea>
 
@@ -51,7 +52,7 @@
         <input
           id="context"
           type="text"
-          placeholder="Example: Small-scale food processors in Abuja"
+          placeholder="Example: Processed oat products in Nigeria"
         >
 
         <label for="approach">Preferred research approach</label>
@@ -62,12 +63,87 @@
           <option value="undecided">Not yet decided</option>
         </select>
 
+        <section class="refinement-panel" id="refinement-panel">
+          <h3>Refine your research</h3>
+          <p class="helper">
+            Answer these optional follow-up questions to receive
+            more specific research suggestions.
+          </p>
+
+          <label for="research-focus">
+            What specifically would you like to investigate?
+          </label>
+          <textarea
+            id="research-focus"
+            rows="2"
+            placeholder="Example: How processing methods affect the nutritional quality of oats"
+          ></textarea>
+
+          <div id="quantitative-fields">
+            <label for="study-design">What type of investigation are you conducting?</label>
+            <select id="study-design">
+              <option value="undecided">Not yet decided</option>
+              <option value="comparison">Comparing groups or treatments</option>
+              <option value="relationship">Examining relationships</option>
+              <option value="descriptive">Measuring characteristics</option>
+              <option value="experimental">Investigating causal effects</option>
+            </select>
+
+            <label for="independent-variable">
+              What factor or groups are you investigating?
+            </label>
+            <input
+              id="independent-variable"
+              type="text"
+              placeholder="Example: Roasting and steaming"
+            >
+
+            <label for="dependent-variable">
+              What outcome are you measuring?
+            </label>
+            <input
+              id="dependent-variable"
+              type="text"
+              placeholder="Example: Protein content"
+            >
+          </div>
+
+          <div id="qualitative-fields" hidden>
+            <label for="participants">
+              Whose experiences or perspectives are you exploring?
+            </label>
+            <input
+              id="participants"
+              type="text"
+              placeholder="Example: Consumers of oat-based products"
+            >
+
+            <label for="phenomenon">
+              What experience or phenomenon interests you?
+            </label>
+            <textarea
+              id="phenomenon"
+              rows="2"
+              placeholder="Example: Consumer perceptions of oat-based foods"
+            ></textarea>
+          </div>
+
+          <div id="undecided-fields" hidden>
+            <p class="helper">
+              You do not need to choose a research method yet.
+              Start with your research focus and refine your
+              approach after reviewing relevant literature.
+            </p>
+          </div>
+        </section>
+
         <button type="submit" id="generate-btn">
           Generate research outline
         </button>
 
         <p class="helper">
-          Tip: Be as specific as possible. You can refine the results later.
+          Tip: Specific research details lead to more relevant
+          suggestions. You can refine the results later.
         </p>
       </form>
 
@@ -83,9 +159,12 @@
         </div>
 
         <div id="empty-state" class="empty-state">
-          <div class="empty-icon">✦</div>
+          <div class="empty-icon">&#10022;</div>
           <h3>Your research outline will appear here</h3>
-          <p>Enter your topic and select Generate research outline to begin.</p>
+          <p>
+            Enter your topic, refine your research and select
+            Generate research outline to begin.
+          </p>
         </div>
 
         <div id="results" class="results-content" hidden>
@@ -109,20 +188,21 @@
             <ol id="result-objectives"></ol>
           </article>
 
-          <article class="result-section" id="hypothesis-section">
+          <article class="result-section" id="hypothesis-section" hidden>
             <h3>5. Possible hypotheses</h3>
             <div id="result-hypotheses"></div>
           </article>
 
           <article class="result-section">
-            <h3>6. Suggested literature search keywords</h3>
+            <h3>Suggested literature search keywords</h3>
             <div id="result-keywords" class="keyword-list"></div>
           </article>
 
           <p class="disclaimer">
-            These are preliminary suggestions, not validated research
-            conclusions. Review them against relevant literature,
-            disciplinary standards and your research context.
+            This tool uses predefined templates and your research
+            inputs. These are preliminary suggestions, not validated
+            research conclusions. Review them against relevant
+            literature, disciplinary standards and your research context.
           </p>
         </div>
       </section>
@@ -134,11 +214,22 @@
         Research2Knowledge helps learners and researchers organise ideas,
         develop questions and approach research more confidently.
       </p>
+      <p>
+        This open-source tool is designed to support human judgement,
+        not replace critical thinking or academic supervision.
+      </p>
+      <p>
+        <a href="https://github.com/silentjoe72/Research2Knowledge/issues"
+           target="_blank"
+           rel="noopener noreferrer">
+          Share feedback or suggest an improvement
+        </a>
+      </p>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 Research2Knowledge. Built for accessible research and learning.</p>
+    <p>&copy; 2026 Research2Knowledge. Built for accessible research and learning.</p>
   </footer>
 </body>
 </html>
